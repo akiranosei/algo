@@ -1,0 +1,27 @@
+#include <iostream>
+#include <stack>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    int a[100000];
+    int result[100000];
+    for (int i = 0; i < n; i++) {
+        cin >> a[i]; }
+    stack<int> s;
+    for (int i = 0; i < n; i++) {
+        while (!s.empty() && s.top() >= a[i]) {
+            s.pop();        }
+        if (s.empty()) {
+            result[i] = -1;
+        } else {
+            result[i] = s.top();
+        }
+        s.push(a[i]); }
+
+    for (int i = 0; i < n; i++) {
+        cout << result[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}
